@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-box {
+    background: white;
+    width: 80%;
+    max-width: 900px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.main-box h1 {
+    margin-bottom: 10px;
+    color: #1e3c72;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+textarea {
+    width: 100%;
+    height: 220px;
+    padding: 15px;
+    font-size: 14px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    outline: none;
+    resize: none;
+}
+
+textarea:focus {
+    border-color: #2a5298;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2a5298;
+}
+
+.error-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #ffdddd;
+    border-left: 6px solid red;
+    border-radius: 10px;
+    color: #a10000;
+    font-weight: bold;
+}
+
+.graph-box {
+    margin-top: 25px;
+}
+
+.graph-box h2 {
+    color: #1e3c72;
+    margin-bottom: 10px;
+}
+
+.graph-box img {
+    width: 100%;
+    max-width: 850px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+

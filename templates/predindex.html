@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction Graph</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='predstyle.css') }}">
+</head>
+<body>
+
+<div class="main-box">
+    <h1>📈 Stock Close Prediction</h1>
+    <p class="subtitle">Enter exactly <b>60 rows</b> of stock data (Close, High, Low, Open, Volume)</p>
+
+    <form method="POST">
+        <textarea name="data" placeholder="Example:
+269.75,270.23,258.96,259.78,73913400
+...
+(60 rows total)" required></textarea>
+<label>Last Available Date:</label>
+<input type="date" name="last_date" required>
+
+        <button type="submit">Generate Prediction Graph</button>
+    </form>
+
+    {% if error %}
+        <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    {% if graph_url %}
+        <div class="graph-box">
+            <h2>✅ Prediction Graph Output</h2>
+            <img src="data:image/png;base64,{{ graph_url }}" alt="Prediction Graph">
+        </div>
+    {% endif %}
+    {% if predictions %}
+    <h3>Next 5 Days Predicted Close Prices:</h3>
+    <ul>
+        {% for p in predictions %}
+            <li>{{ p }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% if start_date and end_date %}
+    <h3>Data Period:</h3>
+    <p><strong>Start Date:</strong> {{ start_date }}</p>
+    <p><strong>End Date:</strong> {{ end_date }}</p>
+{% endif %}
+{% if predictions and prediction_dates %}
+    <h3>Next 5 Days Prediction:</h3>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Predicted Close</th>
+        </tr>
+        {% for i in range(5) %}
+        <tr>
+            <td>{{ prediction_dates[i] }}</td>
+            <td>{{ predictions[i] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+</div>
+</body>
+</html>
+

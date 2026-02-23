@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='pr.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>📈 Stock Price Prediction</h1>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if pred_close %}
+            <h2>Predicted Next Close Price: ${{ pred_close }}</h2>
+        {% endif %}
+
+        {% if graph_url %}
+            <div class="graph-box">
+                <img src="data:image/png;base64,{{ graph_url }}" class="graph-img">
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

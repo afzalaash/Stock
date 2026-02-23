@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction Graph</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stock.css') }}">
+</head>
+<body>
+
+<div class="main-box">
+    <h1>📈 Stock Close Prediction</h1>
+    <p class="subtitle">Graph will be generated automatically</p>
+
+    {% if graph_url %}
+        <div class="graph-box">
+            <h2>✅ Prediction Graph Output</h2>
+            <img src="data:image/png;base64,{{ graph_url }}" alt="Prediction Graph">
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

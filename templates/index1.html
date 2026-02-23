@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOCK PREDICTION</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Stock Prediction</h2>
+        <p class="subtitle">AAPL Stock Prediction</p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+    <div class="file-input-wrapper">
+        <input type="file" name="Prediction" id="File" required>
+    </div>
+
+    <button type="submit">Predict</button>
+</form>
+{% if prediction %}
+    <h3>Prediction: {{ prediction }}</h3>
+{% endif %}
+
+{% if graph_url %}
+    <img src="{{ graph_url }}" alt="Stock Prediction Graph">
+{% endif %}
+
+    </div>
+</body>
+</html>
